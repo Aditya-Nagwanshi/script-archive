@@ -2,6 +2,8 @@
 
 A 3D, scroll-driven portfolio for four original YouTube scripts by **Aditya Nagwanshi**.
 
+**Live:** [aditya-nagwanshi.github.io/script-archive](https://aditya-nagwanshi.github.io/script-archive/)
+
 The site is a redesign of the original `record-wall.html` concept: the record wall becomes a writer's shelf. Books are rendered in CSS 3D, the shelf tilts as you scroll, and every cover opens into a full two-page reading experience.
 
 ## What is inside
