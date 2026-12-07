@@ -1,20 +1,21 @@
 # Script Archive
 
-A 3D, scroll-driven portfolio for four original YouTube scripts by **Aditya Nagwanshi**.
+A compact 3D portfolio for four original YouTube scripts by **Aditya Nagwanshi**.
 
 **Live:** [aditya-nagwanshi.github.io/script-archive](https://aditya-nagwanshi.github.io/script-archive/)
 
-The site is a redesign of the original `record-wall.html` concept: the record wall becomes a writer's shelf. Books are rendered in CSS 3D, the shelf tilts as you scroll, and every cover opens into a full two-page reading experience.
+The site is a redesign of the original `record-wall.html` concept: the record wall becomes a writer's shelf. Books are rendered in CSS 3D, each cover tilts on hover and opens into a full two-page reading experience.
+
+This is the lightweight edition — one short hero, one shelf, one about/contact strip. No grain overlay, no custom cursor and no continuous scroll animation, so the page stays smooth and small.
 
 ## What is inside
 
 - **Four complete scripts** — no excerpts, no paywall.
 - **3D shelf** — perspective covers, spines, page blocks and shelf lighting.
-- **Scroll-driven camera** — the shelf tilts and lifts as it enters the viewport.
 - **Book opening animation** — a full cover swings open to reveal the reader.
-- **Two-page reader** — metadata, synopsis, tags, contents and the full script.
+- **Two-page reader** — metadata, synopsis, tags, contents, pull quote and the full script.
 - **Keyboard support** — `Esc` closes the book, `Alt + ← / →` changes scripts.
-- **Responsive** — horizontal shelf on mobile, single-page reader on small screens.
+- **Responsive** — swipeable shelf on mobile, single-page reader on small screens.
 - **No audio** — the original synthesized record player is removed.
 - **Self-hosted fonts** — Fraunces, Manrope and JetBrains Mono live in `assets/fonts/`.
 
@@ -23,7 +24,7 @@ The site is a redesign of the original `record-wall.html` concept: the record wa
 ```
 index.html          page structure
 styles.css          visual system, 3D books, shelf and reader
-app.js              shelf rendering, scroll effects and reader logic
+app.js              shelf rendering, header state and reader logic
 scripts.js          all four scripts as structured data
 assets/fonts/       self-hosted webfonts
 favicon.svg         site icon
@@ -69,8 +70,9 @@ In the repository settings, set **Pages → Build and deployment → Source** to
 
 - Warm ink, paper, amber and four cover accents: orange, blue, pink and green.
 - The shelf is pure CSS 3D — no Three.js, no external images, no runtime dependencies.
-- `prefers-reduced-motion` disables the camera, floating books and reveals.
-- The custom cursor is disabled on touch devices.
+- Scrolling only updates the header state; there is no scroll-linked 3D camera.
+- `prefers-reduced-motion` removes the remaining transitions and the book-opening swing.
+- Reveals run once per section and never loop.
 
 ---
 

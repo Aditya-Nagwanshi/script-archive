@@ -18,7 +18,7 @@
 
   const titleCase = str => {
     let out = str.toLowerCase().replace(/(^|[\s\-–:/(])([a-z])/g, (_, p, c) => p + c.toUpperCase());
-    out = out
+    return out
       .replace(/\bAi\b/g, 'AI')
       .replace(/\bYoutube\b/g, 'YouTube')
       .replace(/\bUs\b/g, 'US')
@@ -27,7 +27,6 @@
       .replace(/\bOpencode\b/g, 'OpenCode')
       .replace(/\bFfmpeg\b/g, 'FFmpeg')
       .replace(/\bApis\b/g, 'APIs');
-    return out;
   };
 
   const splitHeading = text => {
@@ -57,22 +56,9 @@
       <div class="book-shadow"></div>
     </article>`;
 
-  /* ---------------------------------------------------------
-     Build the shelf, floating hero stack and index
-     --------------------------------------------------------- */
-  $('#heroStack').innerHTML = SCRIPTS.map(script => `<div class="float-book">${bookMarkup(script)}</div>`).join('');
+  /* Build the shelf and the featured hero book */
   $('#books').innerHTML = SCRIPTS.map(bookMarkup).join('');
-
-  $('#index').innerHTML = SCRIPTS.map((script, i) => `
-    <button class="index-row" data-open="${i}" aria-label="Read ${esc(script.title)}">
-      <span class="index-no">${script.no}</span>
-      <span class="index-title">${esc(script.title)}</span>
-      <span class="index-cat">${esc(script.category)} · ${esc(script.format)}</span>
-      <span class="index-read">${esc(script.read)}</span>
-      <span class="index-arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </span>
-    </button>`).join('');
+  $('#featureBook').innerHTML = bookMarkup(SCRIPTS[0]);
 
   /* ---------------------------------------------------------
      Header, menu, clock
@@ -94,77 +80,39 @@
       if (!href || !href.startsWith('#')) return;
       e.preventDefault();
       setMenu(false);
+      if (href === '#home') {
+        scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        return;
+      }
       const target = document.querySelector(href);
       if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      else if (href === '#home') scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
   });
 
-  const clock = () => {
+  const tickClock = () => {
     const now = new Date();
     $('#clock').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
   };
-  clock();
-  setInterval(clock, 20000);
+  tickClock();
+  setInterval(tickClock, 30000);
 
-  /* ---------------------------------------------------------
-     Scroll: progress, header, hero parallax, shelf tilt
-     --------------------------------------------------------- */
-  const shelf = $('#shelf');
-  const shelfScene = $('#shelfScene');
-  const heroWord = $('#heroWord');
-  const heroArt = $('#heroArt');
-  const scrollBar = $('#scrollBar');
+  /* header background only — no continuous scroll effects */
   let ticking = false;
-
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const y = scrollY;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      scrollBar.style.width = `${max > 0 ? clamp((y / max) * 100, 0, 100) : 0}%`;
-      head.classList.toggle('scrolled', y > 24);
-
-      if (!reduced) {
-        heroWord.style.transform = `translateX(-50%) translateY(${y * 0.14}px)`;
-        if (y < innerHeight * 1.2) heroArt.style.transform = `translateY(${y * 0.055}px)`;
-        const rect = shelfScene.getBoundingClientRect();
-        const p = clamp((innerHeight - rect.top) / (innerHeight + rect.height), 0, 1);
-        if (innerWidth > 820) {
-          const tilt = 8 - p * 12;
-          const yaw = -3 + p * 6;
-          const lift = 22 - p * 26;
-          shelf.style.transform = `rotateX(${tilt.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg) translateY(${lift.toFixed(1)}px)`;
-        } else {
-          shelf.style.transform = '';
-        }
-      }
+      head.classList.toggle('scrolled', scrollY > 24);
       ticking = false;
     });
   };
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
+  onScroll();
 
-  /* hero pointer tilt */
-  const heroStack = $('#heroStack');
-  if (!reduced && matchMedia('(pointer:fine)').matches) {
-    heroArt.addEventListener('pointermove', e => {
-      const r = heroArt.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      heroStack.style.transform = `rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg)`;
-    });
-    heroArt.addEventListener('pointerleave', () => { heroStack.style.transform = ''; });
-  }
-
-  /* reveal */
-  const revealTargets = $$('.section-head, .about-copy, .info-card, .process, .contact-head, .contact-body, .site-foot');
-  revealTargets.forEach((el, i) => {
-    el.classList.add('reveal');
-    el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`;
-  });
+  /* one-time reveal */
+  const revealTargets = $$('.section-head, .studio-copy, .studio-contact, .site-foot');
   if ('IntersectionObserver' in window && !reduced) {
+    revealTargets.forEach(el => el.classList.add('reveal'));
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -172,57 +120,8 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
     revealTargets.forEach(el => io.observe(el));
-  } else {
-    revealTargets.forEach(el => el.classList.add('in'));
-  }
-
-  /* index hover highlights the matching book */
-  $$('.index-row').forEach(row => {
-    const id = SCRIPTS[Number(row.dataset.open)].id;
-    const book = $(`.books .book[data-id="${id}"]`);
-    row.addEventListener('mouseenter', () => book && book.classList.add('is-active'));
-    row.addEventListener('mouseleave', () => book && book.classList.remove('is-active'));
-    row.addEventListener('focus', () => book && book.classList.add('is-active'));
-    row.addEventListener('blur', () => book && book.classList.remove('is-active'));
-  });
-
-  /* custom cursor */
-  if (matchMedia('(pointer:fine)').matches) {
-    const dot = $('#cursor');
-    const ring = $('#cursorRing');
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, shown = false;
-
-    addEventListener('pointermove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate(${mx}px,${my}px)`;
-      if (!shown) {
-        shown = true;
-        dot.classList.add('is-on');
-        ring.classList.add('is-on');
-      }
-    }, { passive: true });
-
-    const loop = () => {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      ring.style.transform = `translate(${rx}px,${ry}px)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-
-    document.addEventListener('pointerover', e => {
-      const hot = e.target.closest('a, button, .book, [role="button"]');
-      ring.classList.toggle('is-hover', Boolean(hot));
-    });
-    addEventListener('pointerdown', () => ring.classList.add('is-down'));
-    addEventListener('pointerup', () => ring.classList.remove('is-down'));
-    addEventListener('pointerleave', () => {
-      dot.classList.remove('is-on');
-      ring.classList.remove('is-on');
-      shown = false;
-    });
   }
 
   /* ---------------------------------------------------------
@@ -281,6 +180,7 @@
     $('#readerMobileCat').textContent = `${script.category} · ${script.format}`;
     $('#readerMobileTitle').textContent = script.title;
     $('#readerMobileSub').textContent = script.subtitle;
+    $('#readerQuote').textContent = script.quote;
     miniCover.innerHTML = coverMarkup(script);
     flapFront.innerHTML = coverMarkup(script);
 
@@ -294,7 +194,7 @@
 
     scriptBody.innerHTML = renderBody(script);
     page.scrollTop = 0;
-    updateProgress();
+    requestAnimationFrame(updateProgress);
   };
 
   const setHash = id => {
@@ -327,7 +227,7 @@
       reader.classList.remove('opening');
       void reader.offsetWidth;
       requestAnimationFrame(() => reader.classList.add('opening'));
-      flapTimer = setTimeout(() => reader.classList.add('flap-hidden'), 1250);
+      flapTimer = setTimeout(() => reader.classList.add('flap-hidden'), 1300);
     }
 
     setTimeout(() => $('#readerClose').focus({ preventScroll: true }), 80);
@@ -350,37 +250,26 @@
     }, 460);
   };
 
-  const switchTo = index => {
-    if (switching || index < 0) return;
-    switching = true;
-    const next = (index + SCRIPTS.length) % SCRIPTS.length;
-    reader.classList.add('switching');
-    setTimeout(() => {
-      current = next;
-      populate(SCRIPTS[next]);
-      setHash(SCRIPTS[next].id);
-      reader.classList.remove('switching');
-      switching = false;
-    }, reduced ? 0 : 180);
-  };
-
   const step = delta => {
-    if (current < 0) return;
-    switchTo((current + delta + SCRIPTS.length) % SCRIPTS.length);
+    if (current < 0 || switching) return;
+    switching = true;
+    const next = (current + delta + SCRIPTS.length) % SCRIPTS.length;
+    current = next;
+    populate(SCRIPTS[next]);
+    setHash(SCRIPTS[next].id);
+    switching = false;
   };
 
-  /* clicks and keyboard on books / index */
+  /* clicks: books, contents */
   document.addEventListener('click', e => {
     const book = e.target.closest('.book');
     if (book) { openReader(book.dataset.id); return; }
-    const row = e.target.closest('[data-open]');
-    if (row) { openReader(Number(row.dataset.open)); return; }
     const toc = e.target.closest('#readerToc a[data-target]');
     if (toc) {
       e.preventDefault();
       const target = document.getElementById(toc.dataset.target);
       if (!target) return;
-      const top = target.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop - 22;
+      const top = target.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop - 20;
       page.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
     }
   });
@@ -416,11 +305,11 @@
   $('#nextScriptBtn').addEventListener('click', () => step(1));
   page.addEventListener('scroll', updateProgress, { passive: true });
 
-  /* open from a shared hash */
+  /* deep links */
   const hash = location.hash.match(/^#read-(.+)$/);
   if (hash) {
     const index = SCRIPTS.findIndex(s => s.id === hash[1]);
-    if (index >= 0) setTimeout(() => openReader(index, { instant: true }), 240);
+    if (index >= 0) setTimeout(() => openReader(index, { instant: true }), 200);
   }
 
   addEventListener('hashchange', () => {
@@ -432,7 +321,4 @@
       closeReader();
     }
   });
-
-  /* initial scroll state */
-  onScroll();
 })();

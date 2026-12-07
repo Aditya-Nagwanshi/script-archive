@@ -24,10 +24,6 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 
 <header class="site-head" id="siteHead">
   <a class="brand" href="#home" aria-label="Script Archive, back to top">
@@ -63,10 +59,8 @@
   <section class="hero" id="home">
     <div class="hero-bg" aria-hidden="true">
       <div class="orb orb-a"></div>
-      <div class="orb orb-b"></div>
       <div class="grid-floor"></div>
-      <div class="hero-word" id="heroWord">SCRIPTS</div>
-      <div class="hero-rule"></div>
+      <div class="hero-word">SCRIPTS</div>
     </div>
 
     <div class="hero-inner">
@@ -77,10 +71,10 @@
           <span class="line-2">written</span>
           <span class="line-3">to be seen.</span>
         </h1>
-        <p class="lede">Four original YouTube scripts about AI experiments, editing workflows and money on the line. No teasers. Open a book and read every word.</p>
+        <p class="lede">Four original YouTube scripts about AI experiments, editing workflows and money on the line. Open a book and read every word.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#library" data-scroll>
-            <span>Enter the library</span>
+            <span>Open the shelf</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="#about" data-scroll>
@@ -90,46 +84,33 @@
         </div>
         <div class="hero-stats" aria-label="Archive stats">
           <div><b>04</b><span>Scripts</span></div>
-          <div><b>07</b><span>Parts</span></div>
+          <div><b>14</b><span>Parts</span></div>
           <div><b>12</b><span>Min read</span></div>
-          <div><b>∞</b><span>Ideas</span></div>
         </div>
       </div>
 
-      <div class="hero-art" id="heroArt" aria-label="A floating stack of the four script books">
-        <div class="halo" aria-hidden="true"></div>
-        <div class="orbit orbit-a" aria-hidden="true"></div>
-        <div class="orbit orbit-b" aria-hidden="true"></div>
-        <div class="orbit orbit-c" aria-hidden="true"></div>
-        <div class="hero-stack" id="heroStack"></div>
-        <div class="hero-tag tag-a"><span>04</span>Original scripts</div>
-        <div class="hero-tag tag-b"><span>3D</span>Open &amp; read</div>
-        <div class="hero-note" aria-hidden="true">Move your cursor — the shelf follows.</div>
+      <div class="feature-art" aria-label="Featured script">
+        <div class="feature-ring" aria-hidden="true"></div>
+        <div class="feature-book" id="featureBook"></div>
+        <div class="feature-caption"><span>01</span> Featured script <b>AI Rhymes</b></div>
       </div>
     </div>
 
-    <a class="scroll-cue" href="#library" data-scroll aria-label="Scroll to the library">
-      <span>Scroll to browse</span>
+    <a class="scroll-cue" href="#library" data-scroll aria-label="Scroll to the shelf">
+      <span>Scroll to the shelf</span>
       <i></i>
     </a>
   </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>AI experiments</span><i>✦</i><span>YouTube scripts</span><i>✦</i><span>Story first</span><i>✦</i><span>Free workflows</span><i>✦</i><span>One-year tests</span><i>✦</i>
-      <span>AI experiments</span><i>✦</i><span>YouTube scripts</span><i>✦</i><span>Story first</span><i>✦</i><span>Free workflows</span><i>✦</i><span>One-year tests</span><i>✦</i>
-    </div>
-  </div>
 
   <section class="library" id="library">
     <div class="section-head">
       <div class="section-title">
         <div class="eyebrow"><span class="line"></span>01 / The Shelf</div>
-        <h2>Pick a book.<br><em>Read the whole thing.</em></h2>
+        <h2>Pick a book.<br><em>Read it all.</em></h2>
       </div>
       <div class="section-aside">
-        <p>Every script is here in full. Click a cover, turn the page, and stay a while. The shelf is the table of contents.</p>
-        <span class="mono-note">Click · drag · scroll</span>
+        <p>Four scripts, in full. Click a cover to open the reader and read the whole thing.</p>
+        <span class="mono-note">Click a book</span>
       </div>
     </div>
 
@@ -141,66 +122,28 @@
         </div>
         <div class="books" id="books"></div>
         <div class="shelf-board" aria-hidden="true"><span></span></div>
-        <div class="shelf-object plant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="shelf-object lamp" aria-hidden="true"><i></i><b></b></div>
       </div>
       <div class="shelf-shadow" aria-hidden="true"></div>
     </div>
 
-    <div class="index" id="index" aria-label="Script index"></div>
-    <p class="shelf-hint"><span>Tip</span> Click any book cover to open the reader <i></i> Press <kbd>Esc</kbd> to close</p>
+    <p class="shelf-hint"><span>Tip</span> Click a cover to read <i></i> <kbd>Esc</kbd> closes</p>
   </section>
 
-  <section class="about" id="about">
-    <div class="about-top">
-      <div class="about-copy">
+  <section class="studio" id="about">
+    <div class="studio-inner">
+      <div class="studio-copy">
         <div class="eyebrow"><span class="line"></span>02 / The Writer</div>
-        <h2>I turn experiments into <em>stories people finish.</em></h2>
-        <p class="about-lede">I write for the curious: people who want to know whether the experiment worked, what it cost, and what it felt like when the numbers came in.</p>
-        <p>My scripts are built around a simple promise — no fake results, no overnight-success theatre. Just a clear idea, a real test, and a payoff worth waiting for.</p>
-        <div class="signature">
+        <h2>Experiments,<br><em>written to be watched.</em></h2>
+        <p>I write about AI, editing and money experiments — clear questions, real tests, honest payoffs. No fake results, no overnight-success theatre.</p>
+        <div class="studio-sign">
           <span class="sig-mark">A</span>
           <div><b>Aditya Nagwanshi</b><small>Writer · Experimenter · Editor</small></div>
         </div>
       </div>
-      <div class="about-cards">
-        <article class="info-card card-accent">
-          <span class="card-no">01</span>
-          <h3>Idea first</h3>
-          <p>Every script starts with a question that can be tested, not a trend that can be copied.</p>
-        </article>
-        <article class="info-card">
-          <span class="card-no">02</span>
-          <h3>Built with AI</h3>
-          <p>AI is the production crew. The point of view, structure and taste stay human.</p>
-        </article>
-        <article class="info-card">
-          <span class="card-no">03</span>
-          <h3>Payoff earned</h3>
-          <p>Setup, tension, result. The ending should feel like the reason you started watching.</p>
-        </article>
-      </div>
-    </div>
 
-    <div class="process">
-      <div class="process-label"><span>How a script gets made</span><i></i></div>
-      <div class="process-steps">
-        <div class="step"><span>01</span><b>Observe</b><p>Find the question worth a year of attention.</p></div>
-        <div class="step"><span>02</span><b>Test</b><p>Do the thing. Keep the receipts.</p></div>
-        <div class="step"><span>03</span><b>Write</b><p>Shape the evidence into a story with a pulse.</p></div>
-        <div class="step"><span>04</span><b>Cut</b><p>Remove everything that slows the payoff down.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="contact-inner">
-      <div class="contact-head">
-        <div class="eyebrow"><span class="line"></span>03 / The Next Chapter</div>
-        <h2>Have an idea<br>worth <em>testing?</em></h2>
-      </div>
-      <div class="contact-body">
-        <p>I’m open to scripts, experiments and long-form collaborations. Tell me the question — I’ll find the story.</p>
+      <div class="studio-contact" id="contact">
+        <div class="eyebrow"><span class="line"></span>03 / Contact</div>
+        <h3>Have an idea worth testing?</h3>
         <a class="mail-link" href="mailto:ak7323970955@gmail.com">
           <span>ak7323970955@gmail.com</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -211,7 +154,6 @@
         </div>
       </div>
     </div>
-    <div class="contact-stamp" aria-hidden="true">OPEN<br>FOR<br>WORK</div>
   </section>
 </main>
 
@@ -238,30 +180,36 @@
   <div class="reader-stage">
     <div class="spread" id="spread">
       <div class="page page-left">
-        <div class="mini-cover" id="readerMiniCover" aria-hidden="true">
-          <div class="cover-art"></div>
-          <div class="cover-content">
-            <span class="cover-kicker"></span>
-            <div class="cover-title"></div>
-            <div class="cover-foot"><span></span><span></span></div>
+        <div class="reader-intro">
+          <div class="mini-cover" id="readerMiniCover" aria-hidden="true">
+            <div class="cover-art"></div>
+            <div class="cover-content">
+              <span class="cover-kicker"></span>
+              <div class="cover-title"></div>
+              <div class="cover-foot"><span></span><span></span></div>
+            </div>
+            <span class="cover-no"></span>
           </div>
-          <span class="cover-no"></span>
+          <div class="reader-meta">
+            <span class="reader-cat" id="readerCat"></span>
+            <h2 id="readerTitle"></h2>
+            <p class="reader-sub" id="readerSub"></p>
+            <p class="reader-syn" id="readerSyn"></p>
+            <div class="reader-tags" id="readerTags"></div>
+            <div class="reader-facts">
+              <div><span>Format</span><b id="readerFormat"></b></div>
+              <div><span>Read</span><b id="readerRead"></b></div>
+              <div><span>Year</span><b id="readerYear"></b></div>
+            </div>
+            <div class="toc">
+              <span class="toc-label">In this script</span>
+              <div id="readerToc"></div>
+            </div>
+          </div>
         </div>
-        <div class="reader-meta">
-          <span class="reader-cat" id="readerCat"></span>
-          <h2 id="readerTitle"></h2>
-          <p class="reader-sub" id="readerSub"></p>
-          <p class="reader-syn" id="readerSyn"></p>
-          <div class="reader-tags" id="readerTags"></div>
-          <div class="reader-facts">
-            <div><span>Format</span><b id="readerFormat"></b></div>
-            <div><span>Read</span><b id="readerRead"></b></div>
-            <div><span>Year</span><b id="readerYear"></b></div>
-          </div>
-          <div class="toc">
-            <span class="toc-label">In this script</span>
-            <div id="readerToc"></div>
-          </div>
+        <div class="reader-quote">
+          <p id="readerQuote"></p>
+          <span>From the script</span>
         </div>
       </div>
 
@@ -300,8 +248,6 @@
     <span class="reader-tip">Scroll the page to read <i></i> <kbd>Esc</kbd> to close</span>
   </div>
 </div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="scripts.js"></script>
 <script src="app.js"></script>
