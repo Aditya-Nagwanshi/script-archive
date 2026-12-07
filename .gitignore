@@ -1,0 +1,13 @@
+# local previews and browser profiles
+.build/
+.chrome/
+.chrome-cdp/
+
+# source documents stay local
+*.docx
+record-wall.html
+
+# system junk
+.DS_Store
+Thumbs.db
+node_modules/

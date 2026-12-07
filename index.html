@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Script Archive — Aditya Nagwanshi</title>
+<meta name="description" content="Four original YouTube scripts by Aditya Nagwanshi. Open a book, read the whole script. AI experiments, editing workflows and one-year tests.">
+<meta name="theme-color" content="#0d0c0a">
+<meta property="og:title" content="Script Archive — Aditya Nagwanshi">
+<meta property="og:description" content="Four original YouTube scripts. Open a book and read the whole thing.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Script Archive — Aditya Nagwanshi">
+<meta name="twitter:description" content="Four original YouTube scripts. Open a book and read the whole thing.">
+<meta name="twitter:image" content="assets/og-cover.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/font-03.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/font-06.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#home" aria-label="Script Archive, back to top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M4 7.5c4.2-1.3 8-1.1 12 1v17c-4-2.1-7.8-2.3-12-1z"/>
+        <path d="M28 7.5c-4.2-1.3-8-1.1-12 1v17c4-2.1 7.8-2.3 12-1z"/>
+        <path d="M16 8.5v17"/>
+      </svg>
+    </span>
+    <span class="brand-text"><b>Script Archive</b><small>Aditya Nagwanshi</small></span>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#library" data-scroll>Library <span>01</span></a>
+    <a href="#about" data-scroll>About <span>02</span></a>
+    <a href="#contact" data-scroll>Contact <span>03</span></a>
+  </nav>
+  <div class="head-meta">
+    <span class="status"><i></i>Open for work</span>
+    <span class="clock" id="clock" aria-label="Local time">--:--</span>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <a href="#library" data-scroll><span>01</span>Library</a>
+  <a href="#about" data-scroll><span>02</span>About</a>
+  <a href="#contact" data-scroll><span>03</span>Contact</a>
+  <p>Four scripts. One shelf. No paywall.</p>
+</div>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="grid-floor"></div>
+      <div class="hero-word" id="heroWord">SCRIPTS</div>
+      <div class="hero-rule"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow hero-eyebrow"><span class="line"></span>The Script Archive <b>/</b> Vol. 01</div>
+        <h1 class="hero-title">
+          <span class="line-1">Ideas,</span>
+          <span class="line-2">written</span>
+          <span class="line-3">to be seen.</span>
+        </h1>
+        <p class="lede">Four original YouTube scripts about AI experiments, editing workflows and money on the line. No teasers. Open a book and read every word.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library" data-scroll>
+            <span>Enter the library</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#about" data-scroll>
+            <span>About the writer</span>
+            <span class="btn-dot" aria-hidden="true"></span>
+          </a>
+        </div>
+        <div class="hero-stats" aria-label="Archive stats">
+          <div><b>04</b><span>Scripts</span></div>
+          <div><b>07</b><span>Parts</span></div>
+          <div><b>12</b><span>Min read</span></div>
+          <div><b>∞</b><span>Ideas</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" id="heroArt" aria-label="A floating stack of the four script books">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="orbit orbit-a" aria-hidden="true"></div>
+        <div class="orbit orbit-b" aria-hidden="true"></div>
+        <div class="orbit orbit-c" aria-hidden="true"></div>
+        <div class="hero-stack" id="heroStack"></div>
+        <div class="hero-tag tag-a"><span>04</span>Original scripts</div>
+        <div class="hero-tag tag-b"><span>3D</span>Open &amp; read</div>
+        <div class="hero-note" aria-hidden="true">Move your cursor — the shelf follows.</div>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#library" data-scroll aria-label="Scroll to the library">
+      <span>Scroll to browse</span>
+      <i></i>
+    </a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>AI experiments</span><i>✦</i><span>YouTube scripts</span><i>✦</i><span>Story first</span><i>✦</i><span>Free workflows</span><i>✦</i><span>One-year tests</span><i>✦</i>
+      <span>AI experiments</span><i>✦</i><span>YouTube scripts</span><i>✦</i><span>Story first</span><i>✦</i><span>Free workflows</span><i>✦</i><span>One-year tests</span><i>✦</i>
+    </div>
+  </div>
+
+  <section class="library" id="library">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="eyebrow"><span class="line"></span>01 / The Shelf</div>
+        <h2>Pick a book.<br><em>Read the whole thing.</em></h2>
+      </div>
+      <div class="section-aside">
+        <p>Every script is here in full. Click a cover, turn the page, and stay a while. The shelf is the table of contents.</p>
+        <span class="mono-note">Click · drag · scroll</span>
+      </div>
+    </div>
+
+    <div class="shelf-scene" id="shelfScene">
+      <div class="shelf-glow" aria-hidden="true"></div>
+      <div class="shelf" id="shelf">
+        <div class="shelf-back" aria-hidden="true">
+          <span class="shelf-slat"></span><span class="shelf-slat"></span><span class="shelf-slat"></span><span class="shelf-slat"></span><span class="shelf-slat"></span>
+        </div>
+        <div class="books" id="books"></div>
+        <div class="shelf-board" aria-hidden="true"><span></span></div>
+        <div class="shelf-object plant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="shelf-object lamp" aria-hidden="true"><i></i><b></b></div>
+      </div>
+      <div class="shelf-shadow" aria-hidden="true"></div>
+    </div>
+
+    <div class="index" id="index" aria-label="Script index"></div>
+    <p class="shelf-hint"><span>Tip</span> Click any book cover to open the reader <i></i> Press <kbd>Esc</kbd> to close</p>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-top">
+      <div class="about-copy">
+        <div class="eyebrow"><span class="line"></span>02 / The Writer</div>
+        <h2>I turn experiments into <em>stories people finish.</em></h2>
+        <p class="about-lede">I write for the curious: people who want to know whether the experiment worked, what it cost, and what it felt like when the numbers came in.</p>
+        <p>My scripts are built around a simple promise — no fake results, no overnight-success theatre. Just a clear idea, a real test, and a payoff worth waiting for.</p>
+        <div class="signature">
+          <span class="sig-mark">A</span>
+          <div><b>Aditya Nagwanshi</b><small>Writer · Experimenter · Editor</small></div>
+        </div>
+      </div>
+      <div class="about-cards">
+        <article class="info-card card-accent">
+          <span class="card-no">01</span>
+          <h3>Idea first</h3>
+          <p>Every script starts with a question that can be tested, not a trend that can be copied.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-no">02</span>
+          <h3>Built with AI</h3>
+          <p>AI is the production crew. The point of view, structure and taste stay human.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-no">03</span>
+          <h3>Payoff earned</h3>
+          <p>Setup, tension, result. The ending should feel like the reason you started watching.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="process">
+      <div class="process-label"><span>How a script gets made</span><i></i></div>
+      <div class="process-steps">
+        <div class="step"><span>01</span><b>Observe</b><p>Find the question worth a year of attention.</p></div>
+        <div class="step"><span>02</span><b>Test</b><p>Do the thing. Keep the receipts.</p></div>
+        <div class="step"><span>03</span><b>Write</b><p>Shape the evidence into a story with a pulse.</p></div>
+        <div class="step"><span>04</span><b>Cut</b><p>Remove everything that slows the payoff down.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-head">
+        <div class="eyebrow"><span class="line"></span>03 / The Next Chapter</div>
+        <h2>Have an idea<br>worth <em>testing?</em></h2>
+      </div>
+      <div class="contact-body">
+        <p>I’m open to scripts, experiments and long-form collaborations. Tell me the question — I’ll find the story.</p>
+        <a class="mail-link" href="mailto:ak7323970955@gmail.com">
+          <span>ak7323970955@gmail.com</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <div class="contact-links">
+          <a href="https://github.com/Aditya-Nagwanshi" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+          <a href="#library" data-scroll>Back to the shelf <span>↑</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-stamp" aria-hidden="true">OPEN<br>FOR<br>WORK</div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div><span class="foot-mark">SA</span><p>Script Archive © 2026 Aditya Nagwanshi</p></div>
+  <p>Four scripts. Zero audio. All words.</p>
+  <a href="#home" data-scroll>Back to top ↑</a>
+</footer>
+
+<!-- Reader -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" aria-hidden="true">
+  <div class="reader-topbar">
+    <button class="reader-close" id="readerClose" aria-label="Close the book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span>Close book</span>
+    </button>
+    <div class="reader-crumb"><span id="readerNo">01</span><i>/</i><span>04</span><b>Now reading</b></div>
+    <div class="reader-tools">
+      <button id="readerPrev" aria-label="Previous script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button id="readerNext" aria-label="Next script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+
+  <div class="reader-stage">
+    <div class="spread" id="spread">
+      <div class="page page-left">
+        <div class="mini-cover" id="readerMiniCover" aria-hidden="true">
+          <div class="cover-art"></div>
+          <div class="cover-content">
+            <span class="cover-kicker"></span>
+            <div class="cover-title"></div>
+            <div class="cover-foot"><span></span><span></span></div>
+          </div>
+          <span class="cover-no"></span>
+        </div>
+        <div class="reader-meta">
+          <span class="reader-cat" id="readerCat"></span>
+          <h2 id="readerTitle"></h2>
+          <p class="reader-sub" id="readerSub"></p>
+          <p class="reader-syn" id="readerSyn"></p>
+          <div class="reader-tags" id="readerTags"></div>
+          <div class="reader-facts">
+            <div><span>Format</span><b id="readerFormat"></b></div>
+            <div><span>Read</span><b id="readerRead"></b></div>
+            <div><span>Year</span><b id="readerYear"></b></div>
+          </div>
+          <div class="toc">
+            <span class="toc-label">In this script</span>
+            <div id="readerToc"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page page-right" id="readerPage">
+        <div class="reader-mobile-head">
+          <span id="readerMobileCat"></span>
+          <h2 id="readerMobileTitle"></h2>
+          <p id="readerMobileSub"></p>
+        </div>
+        <div class="script-body" id="scriptBody"></div>
+        <div class="page-end">
+          <span>End of script</span>
+          <i></i>
+          <button class="next-script" id="nextScriptBtn">Next book <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="flap" id="flap" aria-hidden="true">
+        <div class="flap-face flap-front">
+          <div class="cover-art"></div>
+          <div class="cover-content">
+            <span class="cover-kicker"></span>
+            <div class="cover-title"></div>
+            <div class="cover-foot"><span></span><span></span></div>
+          </div>
+          <span class="cover-no"></span>
+        </div>
+        <div class="flap-face flap-back"><span>Script Archive</span><b>Open the book</b><i>Vol. 01</i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reader-footer">
+    <div class="reader-progress"><i id="readerProgress"></i></div>
+    <span id="readerPercent">0% read</span>
+    <span class="reader-tip">Scroll the page to read <i></i> <kbd>Esc</kbd> to close</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="scripts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
